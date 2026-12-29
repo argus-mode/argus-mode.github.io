@@ -1,0 +1,115 @@
+/* The unlock page, Halo family (Argus spec section 14, ruled 2026-11-08). Its tokens are css/argus.css's,
+   value for value (tests/halo.test.js and tests/site-page.test.js hold them equal): ice is the only accent;
+   there is no red; flat, hairlines only: no shadow, glow, gradient or blur; the panel and the field are 22 px,
+   keys are pills; system UI type, no webfonts; dark only; mobile first.
+   A wrong passcode is said in the normal text colour (access spec section 4). */
+
+:root {
+  --ground:      #000000;
+  --well:        #0B0C0E;
+  --surface:     #121417;
+  --hairline:    #262A30;
+  --fg:          #F4F6F8;
+  --fg-2:        #98A1AB;
+  --paper:       #FFFFFF;
+  --ice:         #8BE3FF;
+  --ice-hover:   #C2F1FF;
+  --ice-ink:     #001018;
+  --bar-top:     rgba(0, 0, 0, .72);
+  --bar-bottom:  rgba(0, 0, 0, .78);
+  --f-ui: -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --f-mono:  ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --t-label: 12px;
+  --t-sm:    12px;
+  --t-body:  14px;
+  --t-lg:    17px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 36px;
+  --r-well: 22px;
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  --fast: 140ms;
+  --tap: 44px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--fg);
+  font: 400 var(--t-body)/1.55 var(--f-ui);
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] { display: none !important; }
+p { margin: 0 0 var(--sp-3); }
+
+.vault { display: block; width: 100%; max-width: 620px; margin: 0 auto; padding: 0 0 var(--sp-6); }
+.masthead {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--ground);
+}
+.wordmark {
+  font-size: 12px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 5px; color: var(--fg-2); padding-left: 1px;
+}
+
+.plate {
+  margin: var(--sp-4);
+  background: var(--well);
+  border: 0;
+  border-radius: var(--r-well);
+  padding: var(--sp-4);
+}
+.headline { font-size: 26px; font-weight: 300; line-height: 1.15; color: var(--fg); margin: var(--sp-2) 0 var(--sp-5); }
+.note { color: var(--fg); font-size: var(--t-sm); line-height: 1.6; overflow-wrap: anywhere; }
+.note:empty { margin: 0; }
+
+.field { display: block; margin-bottom: var(--sp-3); }
+.stamp {
+  display: block; margin-bottom: var(--sp-2);
+  font-family: var(--f-ui); font-size: 12px; font-weight: 500;
+  color: var(--fg-2); line-height: 1;
+}
+.well {
+  width: 100%;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-well);
+  padding: 10px var(--sp-3);
+  font: 400 var(--t-sm)/1.4 var(--f-ui);
+  appearance: none; -webkit-appearance: none;
+}
+.well.mono { font-family: var(--f-mono); letter-spacing: .08em; }
+.well:focus-visible { outline: 2px solid var(--ice); outline-offset: -2px; }
+@media (pointer: coarse) { .well { font-size: 16px; } }
+
+.actions { display: flex; margin-top: var(--sp-4); }
+.key {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--tap);
+  padding: 0 var(--sp-4);
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font: 500 14px/1 var(--f-ui);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.key:active { transform: translateY(1px); }
+.key-primary {
+  background: var(--ice);
+  color: var(--ice-ink);
+  border: 0;
+}
+@media (hover: hover) {
+  .key-primary:hover { background: var(--ice-hover); }
+}
+.key[disabled] { background: var(--well); color: var(--fg-2); border: 1px solid var(--hairline); cursor: not-allowed; transform: none; }
+.key-wide { width: 100%; }
+.key:focus-visible { outline: 2px solid var(--ice); outline-offset: 2px; }
